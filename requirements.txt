@@ -1,0 +1,29 @@
+# AskMyPDF - Python dependencies
+# Recommended Python version: 3.11 or 3.12 (3.10+ is required)
+
+# Web interface
+streamlit>=1.36.0
+
+# PDF text extraction (imported as "pymupdf")
+pymupdf>=1.24.3
+
+# Text chunking
+langchain-text-splitters>=0.2.0
+
+# Local embeddings (downloads a small model the first time it runs)
+sentence-transformers>=3.0.0
+
+# Vector similarity search (CPU version works on Windows, Linux and macOS)
+faiss-cpu>=1.8.0
+
+# Numerical arrays used between embeddings and FAISS
+numpy>=1.26.0,<2.3
+
+# Google Gemini API (AI provider for the deployed app)
+google-genai>=1.0.0
+
+# Talks to Ollama's local server (optional local AI provider)
+requests>=2.31.0
+
+# Loads settings from the local .env file
+python-dotenv>=1.0.0

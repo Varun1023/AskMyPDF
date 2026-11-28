@@ -1,0 +1,391 @@
+/* ==========================================================
+   AskMyPDF - custom styling
+   Colours:  navy text #0F1B3D | blue #4F6BED | violet #7C5CFC
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #0F1B3D;
+    --muted: #5B6784;
+    --blue: #4F6BED;
+    --violet: #7C5CFC;
+    --border: #E4E8F5;
+    --soft: #F7F8FC;
+    --soft-accent: #EEF1FF;
+}
+
+/* ---------- Global ---------- */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    color: var(--navy);
+}
+
+.stApp {
+    background: linear-gradient(180deg, #F6F7FF 0%, #FFFFFF 340px);
+}
+
+.block-container {
+    max-width: 960px;
+    padding-top: 2.2rem;
+    padding-bottom: 6rem;
+}
+
+/* Hide Streamlit's default menu and footer for a cleaner look */
+#MainMenu, footer { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background: var(--soft);
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 6px 16px rgba(91, 91, 240, 0.30);
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+.brand-tag {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.side-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.4rem 0 0.6rem 0;
+}
+
+.step-item {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--navy);
+}
+
+.step-num {
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--soft-accent);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doc-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(15, 27, 61, 0.04);
+}
+
+.doc-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+}
+
+.doc-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    word-break: break-word;
+    margin-bottom: 0.7rem;
+}
+
+.doc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+}
+
+.doc-stats div {
+    background: var(--soft-accent);
+    border-radius: 10px;
+    padding: 0.45rem 0.2rem;
+    text-align: center;
+}
+
+.doc-stats b {
+    display: block;
+    font-size: 1rem;
+    color: var(--blue);
+}
+
+.doc-stats span {
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-ok { background: #E7F8EF; color: #137A43; }
+.status-bad { background: #FDECEC; color: #B42318; }
+
+.side-footer {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.8rem;
+}
+
+/* ---------- Buttons ---------- */
+.stButton > button {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--violet);
+    color: var(--violet);
+    background: #FBFAFF;
+    box-shadow: 0 4px 14px rgba(124, 92, 252, 0.15);
+}
+
+.stButton > button:disabled {
+    opacity: 0.5;
+}
+
+/* Suggested question buttons (in the main area) */
+section.main .stButton > button,
+div[data-testid="stMainBlockContainer"] .stButton > button {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    min-height: 3.4rem;
+}
+
+/* ---------- Welcome screen ---------- */
+.hero {
+    text-align: center;
+    padding: 1.5rem 0 0.6rem 0;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: var(--soft-accent);
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.1rem;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0 0 1rem 0;
+    color: var(--navy);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.6rem 0 2.2rem 0;
+}
+
+.feature-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 18px rgba(15, 27, 61, 0.04);
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.feature-text {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.upload-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem;
+}
+
+.upload-section {
+    text-align: center;
+    margin-top: 1.2rem;
+}
+
+.upload-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+/* File uploader drop area */
+[data-testid="stFileUploaderDropzone"] {
+    border: 2px dashed #C3CBF7;
+    border-radius: 16px;
+    background: #FAFAFF;
+    padding: 2rem 1rem;
+    transition: all 0.15s ease;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--violet);
+    background: #F6F3FF;
+}
+
+/* ---------- Chat ---------- */
+.chat-header {
+    margin-bottom: 1rem;
+}
+
+.chat-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.chat-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+
+.ready-card {
+    background: linear-gradient(135deg, #EEF1FF, #F4EFFF);
+    border: 1px solid #DDE2FB;
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.ready-card b { color: var(--blue); }
+
+[data-testid="stChatMessage"] {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 2px 12px rgba(15, 27, 61, 0.04);
+}
+
+/* User messages get a soft blue-violet tint */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background: linear-gradient(135deg, #EEF1FF, #F4EFFF);
+    border-color: #DDE2FB;
+}
+
+[data-testid="stChatInput"] {
+    border-radius: 16px;
+}
+
+.sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+}
+
+.sources-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 0.2rem;
+}
+
+.page-pill {
+    background: var(--soft-accent);
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid #DDE2FB;
+}
+
+/* ---------- Responsive (tablets and phones) ---------- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .block-container { padding-left: 1rem; padding-right: 1rem; }
+}
